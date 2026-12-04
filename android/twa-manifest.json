@@ -16,7 +16,7 @@
   "iconUrl": "https://tontine-africa-staging.charlestraore581.workers.dev/favicon.svg",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
-    "path": "./android.keystore",
+    "path": "./android-keystore",
     "alias": "android"
   },
   "appVersion": "0.1.0",
