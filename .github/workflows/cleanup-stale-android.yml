@@ -1,4 +1,5 @@
 name: Cleanup stale Android test runs
+
 on:
   push:
     branches: [ main ]
@@ -15,21 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Cancel stale and unsafe Android test runs
+      - name: Delete old temporary signing artifacts
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          set +e
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/runs/47404599636/cancel"
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/runs/47405018271/cancel"
-          gh api --method POST "repos/${GITHUB_REPOSITORY}/actions/runs/47405018552/cancel"
-      - name: Delete the exposed temporary signing artifact
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set +e
-          gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/15877998517"
-          gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/15879875746"
-          echo "Cleanup request sent."
+          gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/15877998517" || true
+          gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/15879875746" || true
+          echo "Temporary test artifact cleanup attempted."
