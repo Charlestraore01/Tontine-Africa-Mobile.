@@ -65,7 +65,7 @@ jobs:
         run: npx bubblewrap build --manifest=android --skipPwaValidation
       - name: Export signing fingerprint
         run: |
-          keytool -list -v -keystore android/android.keystore -storepass "$BUBBLEWRAP_KEYSTORE_PASSWORD" -alias android | awk '/SHA256:/{print $2}' > android/signing-sha256.txt
+          keytool -list -v -keystore android/android-keystore -storepass "$BUBBLEWRAP_KEYSTORE_PASSWORD" -alias android | awk '/SHA256:/{print $2}' > android/signing-sha256.txt
           cat android/signing-sha256.txt
       - uses: actions/upload-artifact@v4
         with:
