@@ -31,4 +31,5 @@ jobs:
         run: |
           set +e
           gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/15877998517"
+          gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/15879875746"
           echo "Cleanup request sent."
