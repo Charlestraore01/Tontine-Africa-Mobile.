@@ -19,8 +19,16 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - name: Prepare Android SDK
+        uses: android-actions/setup-android@v3
+      - name: Install Android build packages
+        run: |
+          yes | sdkmanager --licenses || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Install Bubblewrap
         run: npm install --global @bubblewrap/cli@1.26.0
+      - name: Configure Bubblewrap toolchain
+        run: bubblewrap updateConfig --jdkPath="$JAVA_HOME" --androidSdkPath="$ANDROID_HOME"
       - name: Create one-time signing key for this test build
         working-directory: android
         shell: bash
