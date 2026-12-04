@@ -1,1 +1,1 @@
-Trigger the first Android build workflow from GitHub Actions.
+Trigger Android build after adding Android SDK and JDK configuration.
