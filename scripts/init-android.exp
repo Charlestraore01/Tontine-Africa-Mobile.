@@ -1,32 +1,33 @@
 #!/usr/bin/expect -f
-set timeout 900
+set timeout 180
 set manifest "https://tontine-africa-staging.charlestraore581.workers.dev/manifest.webmanifest"
-array set done {}
 spawn npx bubblewrap init --manifest=$manifest --directory=android
 expect {
-  -re "(?i)Do you want Bubblewrap to install the JDK" { send "No\r"; exp_continue }
-  -re "(?i)Path to your existing JDK" { send "$env(JAVA_HOME)\r"; exp_continue }
-  -re "(?i)Do you want Bubblewrap to install Android SDK" { send "No\r"; exp_continue }
-  -re "(?i)Path to your existing Android SDK" { send "$env(ANDROID_HOME)\r"; exp_continue }
-  -re "(?i)Do you.*(Android SDK )?(license|terms)" { send "yes\r"; exp_continue }
-  -re "(?i)Do you want to create one now" { puts stderr "The expected signing keystore was not found at the default path."; exit 2 }
-  -re "Domain:" { send "\r"; exp_continue }
-  -re "URL path:" { send "\r"; exp_continue }
-  -re "Application name:" { send "Tontine Africa Mobile\r"; exp_continue }
-  -re "Short name:" { send "Tontine\r"; exp_continue }
-  -re "Application ID:" { send "bf.tontineafrica.mobile\r"; exp_continue }
-  -re "Starting version code" { send "\r"; exp_continue }
-  -re "Display mode:" { send "\r"; exp_continue }
-  -re "Orientation:" { send "\r"; exp_continue }
-  -re "Status bar color:" { send "\r"; exp_continue }
-  -re "Splash screen color:" { send "\r"; exp_continue }
-  -re "Icon URL:" { send "\r"; exp_continue }
-  -re "Maskable icon URL:" { send "\r"; exp_continue }
-  -re "Monochrome icon URL:" { send "\r"; exp_continue }
-  -re "Include support for Play Billing" { send "\r"; exp_continue }
-  -re "Request geolocation permission" { send "\r"; exp_continue }
-  -re "Key store location:" { send "\r"; exp_continue }
-  -re "Key name:" { send "\r"; exp_continue }
+  -re "(?i)\\?\\s*Do you want Bubblewrap to install the JDK" { send "No\r"; exp_continue }
+  -re "(?i)\\?\\s*Path to your existing JDK" { send "$env(JAVA_HOME)\r"; exp_continue }
+  -re "(?i)\\?\\s*Do you want Bubblewrap to install the Android SDK" { send "No\r"; exp_continue }
+  -re "(?i)\\?\\s*Path to your existing Android SDK" { send "$env(ANDROID_HOME)\r"; exp_continue }
+  -re "(?i)\\?\\s*Do you.*(Android SDK )?(license|terms)" { send "yes\r"; exp_continue }
+  -re "(?i)\\?\\s*Do you want to create one now" { puts stderr "The expected signing keystore was not found at the default path."; exit 2 }
+  -re "\\?\\s*Domain:" { send "\r"; exp_continue }
+  -re "\\?\\s*URL path:" { send "\r"; exp_continue }
+  -re "\\?\\s*Application name:" { send "Tontine Africa Mobile\r"; exp_continue }
+  -re "\\?\\s*Short name:" { send "Tontine\r"; exp_continue }
+  -re "\\?\\s*Application ID:" { send "bf.tontineafrica.mobile\r"; exp_continue }
+  -re "\\?\\s*Starting version code" { send "\r"; exp_continue }
+  -re "\\?\\s*Display mode:" { send "\r"; exp_continue }
+  -re "\\?\\s*Orientation:" { send "\r"; exp_continue }
+  -re "\\?\\s*Status bar color:" { send "\r"; exp_continue }
+  -re "\\?\\s*Splash screen color:" { send "\r"; exp_continue }
+  -re "\\?\\s*Icon URL:" { send "\r"; exp_continue }
+  -re "\\?\\s*Maskable icon URL:" { send "\r"; exp_continue }
+  -re "\\?\\s*Monochrome icon URL:" { send "\r"; exp_continue }
+  -re "\\?\\s*Include app shortcuts" { send "\r"; exp_continue }
+  -re "\\?\\s*Include support for Play Billing" { send "\r"; exp_continue }
+  -re "\\?\\s*Request geolocation permission" { send "\r"; exp_continue }
+  -re "\\?\\s*Key store location:" { send "\r"; exp_continue }
+  -re "\\?\\s*Key name:" { send "\r"; exp_continue }
+  -re "\\?\\s*.*" { send "\r"; exp_continue }
   -re eof
   timeout { puts stderr "Timeout during Bubblewrap initialization"; exit 1 }
 }
