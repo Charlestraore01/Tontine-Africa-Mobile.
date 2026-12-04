@@ -29,8 +29,6 @@ jobs:
       - name: Install dependencies
         run: |
           npm install
-          sudo apt-get update
-          sudo apt-get install -y expect
       - name: Prepare Android SDK
         shell: bash
         run: |
@@ -48,12 +46,11 @@ jobs:
           echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
           echo "BUBBLEWRAP_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
           keytool -genkeypair -v -keystore android/android.keystore -storepass "$KEY_PASS" -keypass "$KEY_PASS" -alias android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Tontine Africa Mobile, OU=Mobile, O=Tontine Africa, L=Ouagadougou, ST=Houet, C=BF"
-      - name: Initialize Android TWA
+      - name: Generate Android project from the saved TWA manifest
         run: |
-          echo "Starting Bubblewrap initialization with the configured JDK and Android SDK"
-          chmod +x scripts/init-android.exp
-          ./scripts/init-android.exp
-          node scripts/prepare-android.mjs
+          test -s android/twa-manifest.json
+          test -s android/android.keystore
+          npx bubblewrap doctor
           npx bubblewrap update --manifest=android --skipVersionUpgrade
       - name: Build signed APK and AAB
         run: npx bubblewrap build --manifest=android --skipPwaValidation
