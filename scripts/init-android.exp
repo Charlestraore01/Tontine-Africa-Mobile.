@@ -4,30 +4,30 @@ set manifest "https://tontine-africa-staging.charlestraore581.workers.dev/manife
 array set done {}
 spawn npx bubblewrap init --manifest=$manifest --directory=android
 expect {
-  -re "Do you want Bubblewrap to install the JDK" { if {![info exists done(jdk)]} {set done(jdk) 1; send "No\r"}; exp_continue }
-  -re "Path to your existing JDK 17:" { if {![info exists done(jdkpath)]} {set done(jdkpath) 1; send "$env(JAVA_HOME)\r"}; exp_continue }
-  -re "Do you want Bubblewrap to install the Android SDK" { if {![info exists done(sdk)]} {set done(sdk) 1; send "No\r"}; exp_continue }
-  -re "Path to your existing Android SDK:" { if {![info exists done(sdkpath)]} {set done(sdkpath) 1; send "$env(ANDROID_HOME)\r"}; exp_continue }
-  -re "Do you agree to the Android SDK terms" { if {![info exists done(terms)]} {set done(terms) 1; send "yes\r"}; exp_continue }
-  -re "Domain:" { if {![info exists done(domain)]} {set done(domain) 1; send "\r"}; exp_continue }
-  -re "URL path:" { if {![info exists done(start)]} {set done(start) 1; send "\r"}; exp_continue }
-  -re "Application name:" { if {![info exists done(name)]} {set done(name) 1; send "Tontine Africa Mobile\r"}; exp_continue }
-  -re "Short name:" { if {![info exists done(short)]} {set done(short) 1; send "Tontine\r"}; exp_continue }
-  -re "Application ID:" { if {![info exists done(package)]} {set done(package) 1; send "bf.tontineafrica.mobile\r"}; exp_continue }
-  -re "Starting version code" { if {![info exists done(version)]} {set done(version) 1; send "\r"}; exp_continue }
-  -re "Display mode:" { if {![info exists done(display)]} {set done(display) 1; send "\r"}; exp_continue }
-  -re "Orientation:" { if {![info exists done(orientation)]} {set done(orientation) 1; send "\r"}; exp_continue }
-  -re "Status bar color:" { if {![info exists done(theme)]} {set done(theme) 1; send "\r"}; exp_continue }
-  -re "Splash screen color:" { if {![info exists done(background)]} {set done(background) 1; send "\r"}; exp_continue }
-  -re "Icon URL:" { if {![info exists done(icon)]} {set done(icon) 1; send "\r"}; exp_continue }
-  -re "Maskable icon URL:" { if {![info exists done(maskable)]} {set done(maskable) 1; send "\r"}; exp_continue }
-  -re "Monochrome icon URL:" { if {![info exists done(monochrome)]} {set done(monochrome) 1; send "\r"}; exp_continue }
-  -re "Include support for Play Billing\?" { if {![info exists done(billing)]} {set done(billing) 1; send "\r"}; exp_continue }
-  -re "Request geolocation permission\?" { if {![info exists done(location)]} {set done(location) 1; send "\r"}; exp_continue }
-  -re "Key store location:" { if {![info exists done(keypath)]} {set done(keypath) 1; send "\r"}; exp_continue }
-  -re "Key name:" { if {![info exists done(alias)]} {set done(alias) 1; send "\r"}; exp_continue }
-  -re "Do you want to create one now\?" { puts stderr "The expected signing keystore was not found."; exit 2 }
-  eof
+  -re "(?i)Do you want Bubblewrap to install the JDK" { send "No\r"; exp_continue }
+  -re "(?i)Path to your existing JDK" { send "$env(JAVA_HOME)\r"; exp_continue }
+  -re "(?i)Do you want Bubblewrap to install Android SDK" { send "No\r"; exp_continue }
+  -re "(?i)Path to your existing Android SDK" { send "$env(ANDROID_HOME)\r"; exp_continue }
+  -re "(?i)Do you.*(Android SDK )?(license|terms)" { send "yes\r"; exp_continue }
+  -re "(?i)Do you want to create one now" { puts stderr "The expected signing keystore was not found at the default path."; exit 2 }
+  -re "Domain:" { send "\r"; exp_continue }
+  -re "URL path:" { send "\r"; exp_continue }
+  -re "Application name:" { send "Tontine Africa Mobile\r"; exp_continue }
+  -re "Short name:" { send "Tontine\r"; exp_continue }
+  -re "Application ID:" { send "bf.tontineafrica.mobile\r"; exp_continue }
+  -re "Starting version code" { send "\r"; exp_continue }
+  -re "Display mode:" { send "\r"; exp_continue }
+  -re "Orientation:" { send "\r"; exp_continue }
+  -re "Status bar color:" { send "\r"; exp_continue }
+  -re "Splash screen color:" { send "\r"; exp_continue }
+  -re "Icon URL:" { send "\r"; exp_continue }
+  -re "Maskable icon URL:" { send "\r"; exp_continue }
+  -re "Monochrome icon URL:" { send "\r"; exp_continue }
+  -re "Include support for Play Billing" { send "\r"; exp_continue }
+  -re "Request geolocation permission" { send "\r"; exp_continue }
+  -re "Key store location:" { send "\r"; exp_continue }
+  -re "Key name:" { send "\r"; exp_continue }
+  -re eof
   timeout { puts stderr "Timeout during Bubblewrap initialization"; exit 1 }
 }
 catch wait result
