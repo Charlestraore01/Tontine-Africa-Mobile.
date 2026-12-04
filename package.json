@@ -1,0 +1,16 @@
+{
+  "name": "tontine-africa-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Conteneur Android TWA pour la PWA Tontine Africa",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs",
+    "twa:init": "bubblewrap init --manifest https://tontine-africa-staging.charlestraore581.workers.dev/manifest.webmanifest --directory android",
+    "twa:build": "bubblewrap build --directory android",
+    "check": "node --check scripts/doctor.mjs"
+  },
+  "devDependencies": {
+    "@bubblewrap/cli": "^1.23.0"
+  }
+}
