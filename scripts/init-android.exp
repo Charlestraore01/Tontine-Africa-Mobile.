@@ -1,0 +1,27 @@
+#!/usr/bin/expect -f
+set timeout 900
+set manifest "https://tontine-africa-staging.charlestraore581.workers.dev/manifest.webmanifest"
+spawn npx bubblewrap init --manifest=$manifest --directory=android
+expect {
+  -re "Domain:" { send "\r"; exp_continue }
+  -re "URL path:" { send "\r"; exp_continue }
+  -re "Application name:" { send "Tontine Africa Mobile\r"; exp_continue }
+  -re "Short name:" { send "Tontine\r"; exp_continue }
+  -re "Application ID:" { send "bf.tontineafrica.mobile\r"; exp_continue }
+  -re "Starting version code" { send "\r"; exp_continue }
+  -re "Display mode:" { send "\r"; exp_continue }
+  -re "Orientation:" { send "\r"; exp_continue }
+  -re "Status bar color:" { send "\r"; exp_continue }
+  -re "Splash screen color:" { send "\r"; exp_continue }
+  -re "Icon URL:" { send "\r"; exp_continue }
+  -re "Maskable icon URL:" { send "\r"; exp_continue }
+  -re "Monochrome icon URL:" { send "\r"; exp_continue }
+  -re "Include support for Play Billing?" { send "\r"; exp_continue }
+  -re "Request geolocation permission?" { send "\r"; exp_continue }
+  -re "Key store location:" { send "\r"; exp_continue }
+  -re "Key name:" { send "\r"; exp_continue }
+  eof
+  timeout { puts stderr "Timeout during Bubblewrap initialization"; exit 1 }
+}
+catch wait result
+exit [lindex $result 3]
