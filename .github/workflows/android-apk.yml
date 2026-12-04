@@ -41,7 +41,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
           mkdir -p "$HOME/.bubblewrap"
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}\n' "$JAVA_HOME" "$ANDROID_HOME" > "$HOME/.bubblewrap/config.json"
-      - name: Create temporary test signing key
+      - name: Create temporary build signing key
         shell: bash
         run: |
           mkdir -p android
@@ -49,11 +49,16 @@ jobs:
           echo "::add-mask::$KEY_PASS"
           echo "BUBBLEWRAP_KEYSTORE_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
           echo "BUBBLEWRAP_KEY_PASSWORD=$KEY_PASS" >> "$GITHUB_ENV"
-          keytool -genkeypair -v -keystore android/android.keystore -storepass "$KEY_PASS" -keypass "$KEY_PASS" -alias android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Tontine Africa Mobile, OU=Mobile, O=Tontine Africa, L=Ouagadougou, ST=Houet, C=BF"
-      - name: Generate Android project from the saved TWA manifest
+          keytool -genkeypair -v -keystore android/android-keystore -storepass "$KEY_PASS" -keypass "$KEY_PASS" -alias android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Tontine Africa Mobile, OU=Mobile, O=Tontine Africa, L=Ouagadougou, ST=Houet, C=BF"
+      - name: Initialize Android project non-interactively
+        shell: bash
         run: |
-          test -s android/twa-manifest.json
-          test -s android/android.keystore
+          sudo apt-get update
+          sudo apt-get install -y expect
+          cp android/twa-manifest.json /tmp/twa-manifest-final.json
+          test -s android/android-keystore
+          expect scripts/init-android.exp
+          cp /tmp/twa-manifest-final.json android/twa-manifest.json
           npx bubblewrap doctor
           npx bubblewrap update --manifest=android --skipVersionUpgrade
       - name: Build signed APK and AAB
