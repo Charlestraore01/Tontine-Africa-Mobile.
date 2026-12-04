@@ -50,6 +50,7 @@ jobs:
           keytool -genkeypair -v -keystore android/android.keystore -storepass "$KEY_PASS" -keypass "$KEY_PASS" -alias android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Tontine Africa Mobile, OU=Mobile, O=Tontine Africa, L=Ouagadougou, ST=Houet, C=BF"
       - name: Initialize Android TWA
         run: |
+          echo "Starting Bubblewrap initialization with the configured JDK and Android SDK"
           chmod +x scripts/init-android.exp
           ./scripts/init-android.exp
           node scripts/prepare-android.mjs
