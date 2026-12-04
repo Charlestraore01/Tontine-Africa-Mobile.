@@ -1,0 +1,9 @@
+node_modules/
+android/
+*.jks
+*.keystore
+*.pem
+*.p12
+.env
+.env.*
+.DS_Store
